@@ -1,0 +1,1372 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>私のClaude Duet活用法｜株式会社コミクス 鈴木章裕</title>
+    <meta
+      name="description"
+      content="株式会社コミクス代表・鈴木章裕が、Claude Duetをどう分けて、どう頼み、どこを自分で決めているか。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue: #0068b6;
+        --blue-d: #004a82;
+        --tint: #ebf4fa;
+        --line: #a9c9e0;
+        --red: #fb4113;
+        --red-d: #b92c05;
+        --red-tint: #fff0ea;
+        --ink: #221714;
+        --paper: #fff;
+        --wall: 5px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font:
+          400 17px/1.85 "Noto Sans JP",
+          "Hiragino Sans",
+          "Yu Gothic UI",
+          Meiryo,
+          sans-serif;
+        line-break: strict;
+        word-break: auto-phrase;
+        overflow-wrap: anywhere;
+      }
+      .wrap {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 clamp(18px, 4vw, 40px);
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-weight: 900;
+        line-height: 1.35;
+        font-feature-settings: "palt";
+        text-wrap: balance;
+      }
+      p {
+        margin: 0;
+      }
+      a {
+        color: var(--blue-d);
+        text-underline-offset: 0.2em;
+      }
+      :focus-visible {
+        outline: 3px solid var(--red);
+        outline-offset: 3px;
+      }
+
+      /* ---- 見取り図（冒頭） ---- */
+      .hero {
+        background-color: var(--tint);
+        background-image:
+          linear-gradient(rgba(0, 104, 182, 0.09) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 104, 182, 0.09) 1px, transparent 1px);
+        background-size: 28px 28px;
+        padding: 30px 0 56px;
+      }
+      .who {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 2px 24px;
+        font-weight: 700;
+        font-size: 17px;
+      }
+      .hero h1 {
+        font-size: clamp(36px, 5.6vw, 66px);
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+        margin: 20px 0 14px;
+        color: var(--blue-d);
+      }
+      .lead {
+        font-size: clamp(18px, 1.7vw, 21px);
+        max-width: 44em;
+        font-weight: 500;
+      }
+      .lead b {
+        font-weight: 900;
+      }
+
+      .plan {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 44px 292px;
+        margin-top: 34px;
+        align-items: stretch;
+      }
+      .bldg {
+        display: flex;
+        flex-direction: column;
+      }
+      .bldg-name {
+        font-weight: 900;
+        font-size: 18px;
+        color: var(--blue-d);
+        margin-bottom: 8px;
+      }
+      .office {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: 1fr auto 1fr;
+        gap: var(--wall);
+        padding: var(--wall);
+        background: var(--blue-d);
+      }
+      .room {
+        position: relative;
+        background: var(--paper);
+        padding: 22px 20px 34px;
+        min-height: 142px;
+        display: block;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .room.up {
+        padding: 40px 20px 20px;
+      }
+      .room b {
+        display: block;
+        font-weight: 900;
+        font-size: 22px;
+        line-height: 1.35;
+        color: var(--blue-d);
+        font-feature-settings: "palt";
+        margin-bottom: 4px;
+      }
+      .room span {
+        display: block;
+        line-height: 1.6;
+      }
+      a.room:hover {
+        background: var(--blue);
+      }
+      a.room:hover,
+      a.room:hover b {
+        color: #fff;
+      }
+      a.room:hover .door path {
+        stroke: #fff;
+      }
+      .door {
+        position: absolute;
+        right: 18px;
+        bottom: 0;
+        width: 34px;
+        height: 34px;
+        overflow: visible;
+      }
+      .door path {
+        fill: none;
+        stroke: var(--blue);
+        stroke-width: 2;
+      }
+      .room::after {
+        content: "";
+        position: absolute;
+        right: 18px;
+        width: 34px;
+        bottom: calc(var(--wall) * -1);
+        height: var(--wall);
+        background: var(--paper);
+      }
+      .room.up .door {
+        bottom: auto;
+        top: 0;
+        transform: scaleY(-1);
+      }
+      .room.up::after {
+        bottom: auto;
+        top: calc(var(--wall) * -1);
+      }
+      .hall {
+        grid-column: 1/-1;
+        background: var(--paper);
+        padding: 11px 20px;
+        font-weight: 700;
+        text-align: center;
+        line-height: 1.6;
+      }
+      .room.me {
+        background: var(--red-tint);
+      }
+      .room.me b {
+        color: var(--red-d);
+      }
+      .room.me .door path {
+        stroke: var(--red);
+      }
+      .stamp {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        border: 4px solid var(--red);
+        border-radius: 50%;
+        color: var(--red-d);
+        font-weight: 900;
+        font-size: 20px;
+        line-height: 1;
+        transform: rotate(-9deg);
+        font-feature-settings: "palt";
+        flex: none;
+      }
+      .room.me .stamp {
+        position: absolute;
+        right: 14px;
+        bottom: 8px;
+        width: 56px;
+        height: 56px;
+        font-size: 18px;
+        border-width: 3px;
+      }
+      .annex small,
+      .duty small {
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--ink);
+        margin-left: 8px;
+      }
+      .nb {
+        white-space: nowrap;
+      }
+      .passage {
+        position: relative;
+      }
+      .passage::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(50% + 14px);
+        border-top: 4px dashed var(--blue);
+      }
+      .annex {
+        flex: 1;
+        display: grid;
+        gap: var(--wall);
+        padding: var(--wall);
+        background: var(--blue);
+      }
+      .annex div {
+        background: var(--paper);
+        padding: 11px 16px;
+        line-height: 1.55;
+      }
+      .annex b {
+        display: block;
+        font-weight: 900;
+        font-size: 19px;
+        color: var(--blue-d);
+      }
+      .note {
+        margin-top: 22px;
+        padding: 14px 20px;
+        background: var(--paper);
+        border-left: 8px solid var(--red);
+        font-weight: 500;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 26px;
+        padding: 22px 0;
+        margin: 0;
+        list-style: none;
+      }
+      .legend li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .tag {
+        display: inline-block;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 1.5;
+        padding: 2px 12px;
+        white-space: nowrap;
+        border: 2px solid var(--blue);
+      }
+      .tag.real {
+        background: var(--blue);
+        color: #fff;
+      }
+      .tag.sample {
+        border-style: dashed;
+        color: var(--blue-d);
+        background: var(--paper);
+      }
+      .tag.off {
+        border-color: var(--ink);
+        color: var(--ink);
+        background: var(--paper);
+      }
+
+      /* ---- 本文 ---- */
+      section {
+        padding: 64px 0;
+      }
+      section.alt {
+        background: var(--tint);
+      }
+      .sec-h {
+        margin-bottom: 28px;
+        max-width: 46em;
+      }
+      .sec-h h2 {
+        font-size: clamp(26px, 3.2vw, 38px);
+        color: var(--blue-d);
+        margin: 8px 0 10px;
+      }
+
+      .ch {
+        display: grid;
+        grid-template-columns: 270px minmax(0, 1fr);
+        scroll-margin-top: 16px;
+        border: var(--wall) solid var(--blue-d);
+        background: var(--paper);
+      }
+      .ch + .ch {
+        margin-top: 18px;
+      }
+      .ch h3 {
+        background: var(--blue-d);
+        color: #fff;
+        font-size: 24px;
+        padding: 24px 22px;
+      }
+      .ch-b {
+        padding: 20px 24px 22px;
+      }
+      .ch-b > p {
+        font-weight: 500;
+        font-size: 18px;
+      }
+      .say {
+        margin-top: 14px;
+        border: 2px dashed var(--blue);
+        background: var(--tint);
+        padding: 14px 18px 16px;
+      }
+      .alt .say {
+        background: var(--paper);
+      }
+      .say-h {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      .say .tag {
+        border: 0;
+        background: none;
+        padding: 0;
+      }
+      .copy {
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 1.4;
+        color: var(--blue-d);
+        background: var(--paper);
+        border: 2px solid var(--blue);
+        padding: 6px 16px;
+        cursor: pointer;
+        min-height: 40px;
+      }
+      .copy:hover {
+        background: var(--blue);
+        color: #fff;
+      }
+
+      .duty {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--paper);
+        border: var(--wall) solid var(--blue-d);
+      }
+      .duty th,
+      .duty td {
+        text-align: left;
+        vertical-align: top;
+        padding: 16px 20px;
+        border-bottom: 2px solid var(--line);
+      }
+      .duty tr:last-child th,
+      .duty tr:last-child td {
+        border-bottom: 0;
+      }
+      .duty thead th {
+        background: var(--blue-d);
+        color: #fff;
+        font-weight: 700;
+      }
+      .duty tbody th {
+        font-weight: 900;
+        font-size: 21px;
+        color: var(--blue-d);
+        white-space: nowrap;
+        line-height: 1.5;
+      }
+      .point {
+        margin-top: 20px;
+        padding: 16px 22px;
+        background: var(--paper);
+        border: 3px solid var(--blue);
+        font-weight: 500;
+      }
+
+      .lanes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .lane {
+        border: var(--wall) solid var(--blue-d);
+        background: var(--paper);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+      }
+      .lane h3 {
+        font-size: 25px;
+        color: var(--blue-d);
+      }
+      .lane h3 + p {
+        font-weight: 500;
+      }
+      .flow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        list-style: none;
+        margin: 18px 0;
+        padding: 0;
+      }
+      .flow li {
+        font-weight: 700;
+        line-height: 1.4;
+        padding: 9px 11px;
+        border: 3px solid var(--blue);
+        background: var(--paper);
+      }
+      .flow li + li {
+        position: relative;
+        margin-left: 24px;
+      }
+      .flow li + li::before {
+        content: "";
+        position: absolute;
+        left: -28px;
+        top: 50%;
+        width: 20px;
+        border-top: 3px solid var(--blue);
+      }
+      .flow li + li::after {
+        content: "";
+        position: absolute;
+        left: -18px;
+        top: calc(50% - 4px);
+        border: 6px solid transparent;
+        border-left-color: var(--blue);
+        border-right: 0;
+      }
+      .flow li.me {
+        border-color: var(--red);
+        color: var(--red-d);
+        background: var(--red-tint);
+      }
+      .lane ul.fit {
+        margin: 0 0 18px;
+        padding-left: 1.3em;
+      }
+      .lane .say {
+        margin-top: auto;
+      }
+      
+
+      .swap {
+        display: grid;
+        gap: 14px;
+      }
+      .swap > div {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) 48px minmax(0, 7fr);
+        align-items: stretch;
+      }
+      .swap .from,
+      .swap .to {
+        padding: 18px 22px;
+        background: var(--paper);
+      }
+      .swap .from {
+        border: 3px solid var(--line);
+      }
+      .swap .to {
+        border: 3px solid var(--blue-d);
+        font-weight: 700;
+      }
+      .swap .arr {
+        position: relative;
+      }
+      .swap .arr::before {
+        content: "";
+        position: absolute;
+        left: 8px;
+        right: 14px;
+        top: 50%;
+        border-top: 4px solid var(--blue);
+      }
+      .swap .arr::after {
+        content: "";
+        position: absolute;
+        right: 8px;
+        top: calc(50% - 6px);
+        border: 8px solid transparent;
+        border-left-color: var(--blue);
+        border-right: 0;
+      }
+      .swap small {
+        display: block;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--blue-d);
+      }
+
+      .seal-h {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+      .seal-h .stamp {
+        width: 88px;
+        height: 88px;
+        font-size: 27px;
+        border-width: 5px;
+      }
+      .gates {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .gate {
+        border: 3px solid var(--ink);
+        background: var(--paper);
+        padding: 20px 22px;
+      }
+      .gate h3 {
+        font-size: 22px;
+        margin-bottom: 8px;
+      }
+      .gate ul {
+        margin: 0;
+        padding-left: 1.2em;
+      }
+      .gate.ask {
+        border: 5px solid var(--red);
+        background: var(--red-tint);
+      }
+      .gate.ask h3 {
+        color: var(--red-d);
+      }
+      .care {
+        margin: 30px 0 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 36px;
+      }
+      .care dt {
+        font-weight: 900;
+        font-size: 19px;
+        line-height: 1.5;
+      }
+      .care dd {
+        margin: 2px 0 0;
+      }
+
+      .steps {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: s;
+      }
+      .steps li {
+        counter-increment: s;
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 18px;
+        padding: 16px 0;
+        border-top: 2px solid var(--line);
+      }
+      .steps li:last-child {
+        border-bottom: 2px solid var(--line);
+      }
+      .steps li::before {
+        content: counter(s);
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        background: var(--blue-d);
+        color: #fff;
+        font-weight: 900;
+        font-size: 24px;
+      }
+      .steps b {
+        font-weight: 900;
+        font-size: 20px;
+      }
+
+      footer {
+        background: var(--ink);
+        color: #fff;
+        padding: 40px 0 48px;
+      }
+      footer a {
+        color: #fff;
+      }
+      footer ul {
+        margin: 8px 0 18px;
+        padding-left: 1.3em;
+      }
+      footer p + p {
+        margin-top: 6px;
+      }
+
+      @media (max-width: 980px) {
+        .plan {
+          grid-template-columns: 1fr;
+        }
+        .passage {
+          height: 34px;
+        }
+        .passage::before {
+          left: 50%;
+          right: auto;
+          top: 0;
+          bottom: 0;
+          border-top: 0;
+          border-left: 4px dashed var(--blue);
+        }
+        .annex {
+          grid-template-columns: 1fr 1fr;
+        }
+        .ch {
+          grid-template-columns: 1fr;
+        }
+        .ch h3 {
+          padding: 14px 20px;
+        }
+        .lanes,
+        .gates,
+        .care {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 680px) {
+        .office {
+          grid-template-columns: minmax(0, 1fr) 52px;
+          grid-template-rows: none;
+        }
+        .room,
+        .room.up {
+          grid-column: 1;
+          min-height: 0;
+          padding: 14px 50px 16px 16px;
+        }
+        .room b {
+          font-size: 20px;
+        }
+        .hall {
+          grid-column: 2;
+          grid-row: 1 / span 6;
+          writing-mode: vertical-rl;
+          padding: 0 9px;
+        }
+        .room .door,
+        .room.up .door {
+          top: auto;
+          right: 0;
+          bottom: 14px;
+          transform: rotate(-90deg);
+        }
+        .room::after,
+        .room.up::after {
+          top: auto;
+          right: calc(var(--wall) * -1);
+          bottom: 14px;
+          width: var(--wall);
+          height: 34px;
+        }
+        .room.me .stamp {
+          right: 52px;
+          bottom: 12px;
+        }
+        .duty td:nth-of-type(1) {
+          font-weight: 700;
+        }
+        .duty td:last-child::before {
+          content: "理由：";
+          font-weight: 700;
+        }
+
+        section {
+          padding: 48px 0;
+        }
+        .annex {
+          grid-template-columns: 1fr;
+        }
+        .ch-b {
+          padding: 16px 16px 18px;
+        }
+        .say {
+          padding: 12px 14px 14px;
+        }
+        .lane {
+          padding: 20px 16px;
+        }
+        .duty,
+        .duty tbody,
+        .duty tr,
+        .duty th,
+        .duty td {
+          display: block;
+          width: 100%;
+        }
+        .duty thead {
+          display: none;
+        }
+        .duty th,
+        .duty td {
+          border-bottom: 0;
+          padding: 0 18px;
+        }
+        .duty tr {
+          padding: 16px 0;
+          border-bottom: 2px solid var(--line);
+        }
+        .duty tr:last-child {
+          border-bottom: 0;
+        }
+        .flow {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 26px;
+        }
+        .flow li {
+          text-align: center;
+        }
+        .flow li + li {
+          margin-left: 0;
+        }
+        .flow li + li::before {
+          left: 50%;
+          top: -26px;
+          width: 0;
+          height: 18px;
+          border-top: 0;
+          border-left: 3px solid var(--blue);
+        }
+        .flow li + li::after {
+          left: calc(50% - 5px);
+          top: -14px;
+          border: 6px solid transparent;
+          border-top-color: var(--blue);
+          border-bottom: 0;
+        }
+        .swap > div {
+          grid-template-columns: 1fr;
+        }
+        .swap .arr {
+          height: 30px;
+        }
+        .swap .arr::before {
+          left: 50%;
+          right: auto;
+          top: 2px;
+          height: 18px;
+          border-top: 0;
+          border-left: 4px solid var(--blue);
+        }
+        .swap .arr::after {
+          left: calc(50% - 6px);
+          right: auto;
+          top: 18px;
+          border: 8px solid transparent;
+          border-top-color: var(--blue);
+          border-bottom: 0;
+        }
+        .seal-h {
+          align-items: flex-start;
+          gap: 14px;
+        }
+        .seal-h .stamp {
+          width: 66px;
+          height: 66px;
+          font-size: 20px;
+          margin-top: 40px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      @media print {
+        section {
+          padding: 24px 0;
+        }
+        .copy {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <div class="who">
+          <span>株式会社コミクス 代表取締役 鈴木章裕</span
+          ><span>2026年12月11日時点</span>
+        </div>
+        <h1>私の<span class="nb">Claude Duet活用法</span></h1>
+        <p class="lead">
+          <b>テーマごとにチャネルを作り、専任の秘書を一人ずつ置く。</b
+          >これが私の使い方の中心です。話題が混ざらないので、考えることと決めることに集中できます。
+        </p>
+
+        <div class="plan">
+          <div class="bldg">
+            <div class="bldg-name">Claude Duet ＝ 私の秘書室</div>
+            <nav class="office" aria-label="5つのチャネル">
+              <a class="room" href="#ch-client"
+                ><b>クライアントフォロー</b
+                ><span>お客さまとの連絡</span
+                ><svg class="door" viewBox="0 0 34 34" aria-hidden="true">
+                  <path d="M0 34V0A34 34 0 0 1 34 34" /></svg
+              ></a>
+              <a class="room" href="#ch-check"
+                ><b>業務の抜け漏れチェック</b><span>日々のタスクとやり残し</span
+                ><svg class="door" viewBox="0 0 34 34" aria-hidden="true">
+                  <path d="M0 34V0A34 34 0 0 1 34 34" /></svg
+              ></a>
+              <a class="room r3" href="#ch-plan"
+                ><b>事業計画を練る</b><span>計画づくりの壁打ち</span
+                ><svg class="door" viewBox="0 0 34 34" aria-hidden="true">
+                  <path d="M0 34V0A34 34 0 0 1 34 34" /></svg
+              ></a>
+              <div class="hall">メモリは、どの部屋からも同じものを見る</div>
+              <a class="room up" href="#ch-service"
+                ><b>自社サービス磨く</b><span>サービスの改善案</span
+                ><svg class="door" viewBox="0 0 34 34" aria-hidden="true">
+                  <path d="M0 34V0A34 34 0 0 1 34 34" /></svg
+              ></a>
+              <a class="room up" href="#ch-duet"
+                ><b>claude-duet活用法</b><span>Duetの使い方そのもの</span
+                ><svg class="door" viewBox="0 0 34 34" aria-hidden="true">
+                  <path d="M0 34V0A34 34 0 0 1 34 34" /></svg
+              ></a>
+              <a class="room up me" href="#seal"
+                ><b>鈴木の席</b><span>決める場所</span
+                ><svg class="door" viewBox="0 0 34 34" aria-hidden="true">
+                  <path d="M0 34V0A34 34 0 0 1 34 34" /></svg
+                ><i class="stamp" style="font-style: normal" aria-hidden="true"
+                  >承認</i
+                ></a
+              >
+            </nav>
+          </div>
+          <div class="passage" aria-hidden="true"></div>
+          <div class="bldg">
+            <div class="bldg-name">Duetとは別のAI</div>
+            <div class="annex">
+              <div><b>Claude Code</b>コードと成果物の作り込み</div>
+              <div><b>Muse<small>Meta</small></b>メッセンジャーの対応</div>
+              <div><b>dots<small>OpenAI</small></b>朝と夕方の確認</div>
+              <div><b>Image 2.5<small>ChatGPT</small></b>画像づくり</div>
+            </div>
+          </div>
+        </div>
+        <p class="note">
+          部屋を分けても、分かれるのは話題だけです。メモリはどのチャネルでも共通なので、情報を見せない仕切りにはなりません。
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <ul class="legend" aria-label="印の見方">
+          <li><span class="tag real">実際の使い方</span>私と社内でやっていること</li>
+          <li><span class="tag sample">文例</span>そのまま渡せる依頼文の例</li>
+          <li>
+            <span class="tag off">公式情報</span>Anthropicの案内にあること
+          </li>
+        </ul>
+      </div>
+
+      <section style="padding-top: 28px">
+        <div class="wrap">
+          <div class="sec-h">
+            <span class="tag real">実際の使い方</span>
+            <h2>5つのチャネルに任せていること</h2>
+            <p>
+              チャネル名は、私が使っているものです。文例は、同じ部屋を作る方がそのまま渡せるように、このページ用に用意しました。
+            </p>
+          </div>
+
+          <article class="ch" id="ch-client">
+            <h3>クライアントフォロー</h3>
+            <div class="ch-b">
+              <p>
+                お客さまへのフォローを止めないための部屋です。次に何をするかを知らせてもらいます。
+              </p>
+              <div class="say">
+                <div class="say-h">
+                  <span class="tag sample">文例</span
+                  ><button class="copy" type="button">コピー</button>
+                </div>
+                <p>
+                  お客さまを2日以上お待たせしないようにしてください。返事が必要な連絡を見つけたら、返信案を作って、送る前に私に見せてください。
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="ch" id="ch-check">
+            <h3>業務の抜け漏れチェック</h3>
+            <div class="ch-b">
+              <p>日々のタスクを整理して、やり残しを知らせてもらいます。</p>
+              <div class="say">
+                <div class="say-h">
+                  <span class="tag sample">文例</span
+                  ><button class="copy" type="button">コピー</button>
+                </div>
+                <p>
+                  毎朝、メールと予定表から、私が約束してまだ終えていないことを探してください。期限の近い順に3件まで、最初の一歩を付けて知らせてください。
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="ch" id="ch-plan">
+            <h3>事業計画を練る</h3>
+            <div class="ch-b">
+              <p>事業計画づくりの壁打ち相手です。</p>
+              <div class="say">
+                <div class="say-h">
+                  <span class="tag sample">文例</span
+                  ><button class="copy" type="button">コピー</button>
+                </div>
+                <p>
+                  事業計画の相談相手になってください。賛成する前に、前提が崩れやすいところを3つ挙げ、どうすれば確かめられるかを書いてください。
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="ch" id="ch-service">
+            <h3>自社サービス磨く</h3>
+            <div class="ch-b">
+              <p>自社のサービスをどうよくするかを、壁打ちしながら考えます。</p>
+              <div class="say">
+                <div class="say-h">
+                  <span class="tag sample">文例</span
+                  ><button class="copy" type="button">コピー</button>
+                </div>
+                <p>
+                  今週のお客さまとのやりとりから、当社のサービスで直したほうがよい点を3つ挙げてください。根拠になったやりとりも添えてください。
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="ch" id="ch-duet">
+            <h3>claude-duet活用法</h3>
+            <div class="ch-b">
+              <p>Duetの使い方そのものを考える部屋です。</p>
+              <div class="say">
+                <div class="say-h">
+                  <span class="tag sample">文例</span
+                  ><button class="copy" type="button">コピー</button>
+                </div>
+                <p>
+                  この1週間で、知らせなくてよかった通知と、知らせてほしかったのに漏れた件を並べてください。来週の知らせ方の案も出してください。
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="alt">
+        <div class="wrap">
+          <div class="sec-h">
+            <span class="tag real">実際の使い方</span>
+            <h2>AIごとに担当を決める</h2>
+            <p>Duetに全部を任せるのではなく、得意な仕事で分けています。</p>
+          </div>
+          <table class="duty">
+            <thead>
+              <tr>
+                <th scope="col">担当</th>
+                <th scope="col">任せる仕事</th>
+                <th scope="col">そう決めた理由</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Claude Duet</th>
+                <td>日常のタスク管理、壁打ち、抜け漏れの防止</td>
+                <td>テーマごとに分けて話せる。全体の司令塔にする</td>
+              </tr>
+              <tr>
+                <th scope="row">Claude Code</th>
+                <td>緻密なコード、1つの成果物の作り込み</td>
+                <td>時間はかかっても、仕上がりがよい</td>
+              </tr>
+              <tr>
+                <th scope="row">Muse<small>Meta</small></th>
+                <td>メッセンジャーの対応、関連する経費精算</td>
+                <td>メッセンジャーと直接つながる</td>
+              </tr>
+              <tr>
+                <th scope="row">dots<small>OpenAI</small></th>
+                <td>朝と夕方の確認</td>
+                <td>情報が1か所に集まるので、見る時間を決めておく</td>
+              </tr>
+              <tr>
+                <th scope="row">Image 2.5<small>ChatGPT</small></th>
+                <td>画像づくり</td>
+                <td>画像は、画像が得意なAIに任せる</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="point">
+            全部のAIに同じメールをつなぐと、同じ通知が何度も届きます。つなぐ先も、担当に合わせて分けます。
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="sec-h">
+            <span class="tag real">実際の使い方</span>
+            <h2>急ぐならDuetだけ。仕上げるならClaude Codeへ</h2>
+            <p>
+              商談前の業務の仕分けを実演したところ、Duetだけなら数分で形になりました。細かい書式を決めてClaude&nbsp;Codeに渡すと、品質は上がりますが、時間は長くなります。どちらを取るかを、頼む前に決めます。
+            </p>
+          </div>
+          <div class="lanes">
+            <div class="lane">
+              <h3>速さを取る</h3>
+              <ol class="flow">
+                <li>私</li>
+                <li>Duet</li>
+                <li class="me">私が確認</li>
+              </ol>
+              <ul class="fit">
+                <li>同じ形式の資料をいくつも作る</li>
+                <li>メールの返信案を作り、その場で直す</li>
+                <li>話しながら考えをまとめる</li>
+              </ul>
+              <div class="say">
+                <div class="say-h">
+                  <span class="tag sample">文例</span
+                  ><button class="copy" type="button">コピー</button>
+                </div>
+                <p>
+                  明日の商談先の業務を、AIに任せる、AIと一緒にやる、人がやる、の3つに仕分けてください。まずは粗くてよいので、すぐ見られる形でください。
+                </p>
+              </div>
+            </div>
+            <div class="lane">
+              <h3>仕上がりを取る</h3>
+              <ol class="flow">
+                <li>私</li>
+                <li>Duet</li>
+                <li>Claude&nbsp;Code</li>
+                <li class="me">私が確認</li>
+              </ol>
+              <ul class="fit">
+                <li>書式が決まっている資料</li>
+                <li>コードや、動く画面</li>
+                <li>1つをじっくり作り込むもの</li>
+              </ul>
+              <div class="say">
+                <div class="say-h">
+                  <span class="tag sample">文例</span
+                  ><button class="copy" type="button">コピー</button>
+                </div>
+                <p>
+                  この仕分けをClaude
+                  Codeに渡して、いつもの書式の資料に仕上げてください。渡す前に、指示の内容を私に見せてください。
+                </p>
+              </div>
+            </div>
+          </div>
+          <p class="point">
+            <span class="tag off">公式情報</span>　DuetからClaude
+            Codeの作業を始められます。始める前に、確認が届きます。
+          </p>
+        </div>
+      </section>
+
+      <section class="alt">
+        <div class="wrap">
+          <div class="sec-h">
+            <span class="tag off">公式情報</span>
+            <span class="tag sample">文例</span>
+            <h2>「これやって」を「これを切らさないで」に変える</h2>
+            <p>
+              1回ずつ頼むより、続けて受け持ってもらうほうが、Duetの良さが出ます。1つ目と2つ目は公式ガイドの例を日本語にしたもの、3つ目は私の仕事に合わせた文例です。
+            </p>
+          </div>
+          <div class="swap">
+            <div>
+              <div class="from">
+                <small>1回だけ頼む</small>返事待ちのメールに、返信案を作って
+              </div>
+              <div class="arr" aria-hidden="true"></div>
+              <div class="to">
+                <small>続けて任せる</small
+                >私の返事を2日以上待つ人が出ないようにして。返信案を作って、送る前に見せて
+              </div>
+            </div>
+            <div>
+              <div class="from">
+                <small>1回だけ頼む</small>会議の前に、この会社のことをまとめて
+              </div>
+              <div class="arr" aria-hidden="true"></div>
+              <div class="to">
+                <small>続けて任せる</small
+                >準備なしで会議に入ることがないようにして。前の晩に、1ページにまとめて
+              </div>
+            </div>
+            <div>
+              <div class="from">
+                <small>1回だけ頼む</small>打ち合わせの宿題を一覧にして
+              </div>
+              <div class="arr" aria-hidden="true"></div>
+              <div class="to">
+                <small>続けて任せる</small
+                >約束した宿題を、期限切れにしないで。期限の2日前に、残りと次の一手を知らせて
+              </div>
+            </div>
+          </div>
+          <div class="say" style="margin-top: 26px">
+            <div class="say-h">
+              <span class="tag sample">文例　知らせ方がずれたとき</span
+              ><button class="copy" type="button">コピー</button>
+            </div>
+            <p>
+              これは翌朝でよかったです。日程か金額が変わったときは、相手の段取りに響くので、すぐ知らせてください。
+            </p>
+          </div>
+          <p style="margin-top: 14px">理由まで返すと、次の判断に生きます。</p>
+        </div>
+      </section>
+
+      <section id="seal">
+        <div class="wrap">
+          <div class="sec-h seal-h">
+            <i class="stamp" style="font-style: normal" aria-hidden="true"
+              >承認</i
+            >
+            <div>
+              <span class="tag off">公式情報</span>
+              <h2>最後に決めるのは、私</h2>
+              <p>
+                Duetは、大事な操作の前に内容を見せて待ちます。ただし、聞かずに進む操作もあります。任せる前に、次の3つを押さえます。
+              </p>
+            </div>
+          </div>
+          <div class="gates">
+            <div class="gate ask">
+              <h3>私の承認を待つ</h3>
+              <ul>
+                <li>メールなどの送信</li>
+                <li>支払い（毎回）</li>
+                <li>ほかの大事な操作</li>
+              </ul>
+            </div>
+            <div class="gate">
+              <h3>聞かずに進むことがある</h3>
+              <ul>
+                <li>下書きの保存</li>
+                <li>招待する人のいない予定の追加</li>
+                <li>前もって決めた定期作業やルール</li>
+                <li>文面まで指示した操作</li>
+              </ul>
+            </div>
+            <div class="gate">
+              <h3>承認しても動かない</h3>
+              <ul>
+                <li>株などの取引</li>
+                <li>口座間の資金移動</li>
+                <li>他人のアカウントの操作</li>
+              </ul>
+            </div>
+          </div>
+          <dl class="care">
+            <div>
+              <dt>急ぎの連絡は、自分でも見る</dt>
+              <dd>
+                接続先を確認するのは数時間ごとです。間に合わないことがあります。
+              </dd>
+            </div>
+            <div>
+              <dt>入れる情報を、先に選ぶ</dt>
+              <dd>
+                接続を外しても、読み込んだ内容はメモリなどに残ります。社内には「機密と長く残す記録は、手元のClaude
+                Codeに置く」という意見もあります。
+              </dd>
+            </div>
+            <div>
+              <dt>使う量は、ふだんのClaudeと合算</dt>
+              <dd>朝のまとめなど、裏で動く作業は週の上限に数えます。</dd>
+            </div>
+            <div>
+              <dt>「完了」をうのみにしない</dt>
+              <dd>
+                終わったと判断したタスクは、自動で閉じることがあります。閉じたものは開き直せます。
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="alt">
+        <div class="wrap">
+          <div class="sec-h">
+            <h2>まねするなら、この順番で</h2>
+            <p>
+              最初から5部屋は作りません。1部屋で1週間試してから、増やします。
+            </p>
+          </div>
+          <ol class="steps">
+            <li>
+              <div>
+                <b>claude.ai/duet を開く</b
+                ><br />Pro・Max・Ultra・Teamのプランで使えます。2026年12月10日に、待機リストはなくなりました。Teamは12月17日に自動で使えるようになります（管理者が先に始めることも、止めることもできます）。
+              </div>
+            </li>
+            <li>
+              <div>
+                <b>メールと予定表をつなぐ</b
+                ><br />ふだんのClaudeでつないであれば、そのまま引き継がれます。
+              </div>
+            </li>
+            <li>
+              <div>
+                <b>「業務の抜け漏れチェック」を作る</b
+                ><br />効果が分かりやすい部屋から始めます。
+              </div>
+            </li>
+            <li>
+              <div>
+                <b>上の文例を1つ渡す</b
+                ><br />毎朝の知らせが届くか、中身が合っているかを見ます。
+              </div>
+            </li>
+            <li>
+              <div>
+                <b>1週間後に見直す</b
+                ><br />要らなかった通知と漏れた件を、理由を付けて返します。合ってきたら、次の部屋を足します。
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p><b>このページについて</b></p>
+        <p>
+          使い方は、2026年12月の利用記録と、定例会議での実演をもとにまとめました。公式情報は、2026年12月11日に次の3ページで確認しました。
+        </p>
+        <ul>
+          <li>
+            <a
+              href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+              target="_blank"
+              rel="noopener"
+              >Claudeヘルプ：Claude Duetの始め方</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://academy.claude.com/tutorials/use-claude-duet"
+              target="_blank"
+              rel="noopener"
+              >Claude Academy：Claude Duetの使い方</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://claude.com/resources/articles/claude-duet"
+              target="_blank"
+              rel="noopener"
+              >Anthropic：Claude Duetの紹介</a
+            >
+          </li>
+        </ul>
+        <p>株式会社コミクス　鈴木章裕</p>
+      </div>
+    </footer>
+
+    <script>
+      document.querySelectorAll(".copy").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var p = b.closest(".say").querySelector("p"),
+            t = p.textContent.trim().split(/\s+/).join(" ");
+          function done() {
+            b.textContent = "コピーしました";
+            setTimeout(function () {
+              b.textContent = "コピー";
+            }, 1800);
+          }
+          function pick() {
+            var r = document.createRange();
+            r.selectNodeContents(p);
+            var s = getSelection();
+            s.removeAllRanges();
+            s.addRange(r);
+            try {
+              if (document.execCommand("copy")) done();
+            } catch (e) {}
+          }
+          if (navigator.clipboard && isSecureContext) {
+            navigator.clipboard.writeText(t).then(done, pick);
+          } else {
+            pick();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
